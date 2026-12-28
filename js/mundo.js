@@ -180,7 +180,7 @@ export async function criarMundo(canvas,prog,modelo){
    if(sol.visible){sol.quaternion.copy(cam.quaternion);tmp.copy(sol.position).project(cam);lente.sol.set(cl(tmp.x*.5+.5,-.3,1.3),cl(tmp.y*.5+.5,-.3,1.3))}pedraU.uLuzV.value.copy(contra.position).multiplyScalar(1).applyMatrix4(cam.matrixWorldInverse);
    peca.updateMatrixWorld();if(i===4)ret.ancora=AN.map(a=>{tmp.copy(a).applyMatrix4(peca.matrixWorld).project(cam);return[(tmp.x*.5+.5)*innerWidth,(-tmp.y*.5+.5)*(canvas.clientHeight||innerHeight)]});
    lente.foco=Math.max(.12,lente.foco);naCena=true;const antes=g3.autoClear;pos.render(cena,cam,lente,t);naCena=false;ret.cena=i;ret.p=p;
-   if(e.medir&&e.dt<.25){sm+=e.dt;if(++ct===50){if(sm/50>.031&&qi<DP.length-1){qi++;tamanho()}sm=ct=0}}return ret}
+   if(e.medir&&e.dt<.25){sm+=e.dt;if(++ct===50){if(sm/50>.031&&qi<DP.length-1){qi++;tamanho()}else if(sm/50>.13&&qi===DP.length-1)ret.lento=true;sm=ct=0}}return ret}
   // Ensaio: compila cada cena antes da estreia
   const e0={t:0,entrada:1,mx:0,my:0,cx:9,cy:9,gx:0,gy:0,tempo:0,dt:.016,p6:1};let n=0;for(const t of[.3,1.4,2.55,3.5,4.05,4.4,5.3,5.6,6]){quadro({...e0,t});prog(.8+.2*(++n/9));await new Promise(r=>setTimeout(r,0))}
   return{quadro,get qualidade(){return DP[qi]}};

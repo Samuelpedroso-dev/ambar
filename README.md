@@ -30,7 +30,7 @@ Seven scenes driven by scroll, or by the "Deixar o filme passar" button, which p
 * **Amber.** Physical transmission plus a backlit translucency term, in `js/materia.js`.
 * **World.** Forest, bark, ferns, resin, star trails and black water are written in code, with no image assets, in `js/mundo.js`.
 * **Score.** Six original stems in perfect sync, written and synthesized in Python with circular convolution so they loop without a seam. The mix follows the camera.
-* **Performance.** Resolution adapts to the graphics card while it runs, and refraction renders at a lower scale.
+* **Performance.** Resolution adapts to the graphics card while it runs, and refraction renders at a lower scale. Without WebGL the film still plays, as cross fading stills.
 
 ## Run locally
 

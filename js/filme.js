@@ -4,11 +4,17 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],rai
 const calmo=matchMedia('(prefers-reduced-motion:reduce)').matches,{gsap,SplitText,Lenis}=window;gsap.registerPlugin(SplitText);history.scrollRestoration='manual';
 const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
 
+/* Sem placa de vídeo: o filme segue com quadros fixos, em fusão e movimento lento */
+const QT=[0,.62,1.14,1.46,1.8,2.15,2.5,2.62,2.84,3.18,3.5,3.8,4.06,4.26,4.52,4.76,4.96,5.18,5.62,5.86,6.3];let quadros=null;
+function semPlaca(){mundo=null;$('#palco')?.remove();const d=document.createElement('div');d.id='quadros';d.setAttribute('aria-hidden','true');quadros=QT.map((t,i)=>{const m=new Image();m.src=`quadros/${String(i).padStart(2,'0')}.jpg`;m.alt='';d.append(m);return m});document.body.prepend(d);
+  const a=document.createElement('p');a.className='semplaca';a.textContent='Seu navegador está sem aceleração gráfica, então o filme aparece em quadros. Ligue a aceleração nas configurações para ver em 3D.';$('#porta .acoes').after(a)}
+function projeta(t){let i=0;while(i<QT.length-1&&t>=QT[i+1])i++;const a=QT[i],b=QT[i+1]??7,q=cl((t-a)/(b-a)),corte=Math.floor(a)!==Math.floor(b),f=cl((q-(corte?.8:.55))/(corte?.2:.45));quadros.forEach((m,j)=>{const v=j===i?(corte?1-f:1):j===i+1?(corte?0:f):0;m.style.opacity=v*e.entrada;if(v>0)m.style.transform=`scale(${1.03+.05*(j===i?.35+q*.65:q*.35)})`})}
+
 /* Estreia */
 const carga={v:0},prog=v=>gsap.to(carga,{v,duration:1.1,overwrite:true,ease:'power2.out',onUpdate:()=>raiz.style.setProperty('--c',carga.v)});
 async function modelo(p){const r=await fetch('modelo/ambar.glb');if(!r.ok)throw Error('modelo '+r.status);const n=+r.headers.get('content-length')||1.8e6,l=r.body.getReader(),ps=[];let k=0;for(;;){const{done,value}=await l.read();if(done)break;ps.push(value);k+=value.length;p(cl(k/n))}return new Blob(ps).arrayBuffer()}
 let mundo=null,aberto=false;const e={t:0,dt:.016,tempo:0,mx:0,my:0,cx:9,cy:9,gx:0,gy:0,entrada:0,p6:0,medir:false,calmo};
-try{mundo=await criarMundo($('#palco'),prog,modelo)}catch(x){console.warn('3D indisponível',x);$('#palco').remove()}
+try{mundo=await criarMundo($('#palco'),prog,modelo)}catch(x){console.warn('3D indisponível, seguindo com quadros do filme',x);semPlaca()}
 prog(1);$('#comSom').disabled=$('#semSom').disabled=false;
 
 const lenis=new Lenis({lerp:calmo?1:.075,wheelMultiplier:.85,touchMultiplier:1.3});lenis.stop();gsap.ticker.lagSmoothing(0);
@@ -66,11 +72,11 @@ gsap.ticker.add(s=>{const ag=performance.now();e.dt=Math.min(.25,(ag-rel)/1000);
   const naTela=y<tops[7]+innerHeight*1.05;tl.time(e.t);
   const c=Math.floor(e.t);if(c!==cenaAnt||!naTela){qs.forEach((q,i)=>q.classList.toggle('on',i===c&&naTela));links.forEach((l,i)=>i===c?l.setAttribute('aria-current','true'):l.removeAttribute('aria-current'));cenaAnt=naTela?c:-1}
   raiz.style.setProperty('--pr',cl((c+(e.t-c))/7+.0));
-  $('#palco')&&(document.getElementById('palco').style.opacity=veu.v);
+  {const p=$('#palco')||$('#quadros');if(p)p.style.opacity=veu.v}
   if(aberto)for(const[t,n,v,q]of DEIXAS)if(tAnt<t&&e.t>=t&&e.t-tAnt<.3)S.toca(n,v,q);tAnt=e.t;
   if(c===3){const n=anos(e.t),x=n<1?'Agora':br(n);if(x!==relA)$('#conta').textContent=relA=x}
-  if(!mundo||!naTela&&aberto)return S.mistura(6.5,{},0);
-  const g0=e.gx;e.gx+=giro.v;const r=mundo.quadro(e);e.gx=g0;S.mistura(e.t,r.som,vel);
+  if(!naTela&&aberto)return S.mistura(6.5,{},0);if(!mundo){quadros&&projeta(e.t);return S.mistura(e.t,{abafa:e.t>2.5&&e.t<3?cl((e.t-2.5)/.16):0},vel)}
+  const g0=e.gx;e.gx+=giro.v;const r=mundo.quadro(e);e.gx=g0;if(r.lento){semPlaca();return}S.mistura(e.t,r.som,vel);
   const f=$('#fios'),i=jan.findIndex(([a,b])=>e.t>a+.02&&e.t<b-.035);if(c===4&&i>=0&&innerWidth>innerHeight){const[x0,y0]=r.ancora[i],b=$$('.nota h2')[i].getBoundingClientRect(),x1=i===1?b.left+b.width+18:b.left-22,y1=b.top+b.height*.55,q=cl((e.t-jan[i][0]-.02)/.03)*cl((jan[i][1]-.035-e.t)/.015);fio.setAttribute('d',`M${x0} ${y0}L${x0+(x1-x0)*q} ${y0+(y1-y0)*q}`);bola.setAttribute('cx',x0);bola.setAttribute('cy',y0);f.style.opacity=q*.85}else f.style.opacity=0;
 });
 window.__filme={e,emY,lenis,tl,get q(){return mundo?.qualidade}};

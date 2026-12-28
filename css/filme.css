@@ -9,6 +9,7 @@ h1,h2,.fala,#conta,.fim,.abre{font-family:var(--titulo);font-weight:300;font-opt
 :focus-visible{outline:2px solid var(--ouro);outline-offset:6px;border-radius:2px}
 
 #palco{position:fixed;inset:0;width:100%;height:100vh;height:100lvh;z-index:0;pointer-events:none}
+#quadros{position:fixed;inset:0;height:100vh;height:100lvh;z-index:0;overflow:hidden;pointer-events:none}#quadros img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;will-change:transform,opacity}.semplaca{max-width:46ch;opacity:.7;font-size:.95rem}
 .tarja{position:fixed;left:0;right:0;height:var(--tj);background:#000;z-index:3;pointer-events:none}
 .cima{top:0;transform:translateY(calc((var(--lb) - 1)*100%))}.baixo{bottom:0;transform:translateY(calc((1 - var(--lb))*100%))}
 #fios{position:fixed;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;opacity:0}#fios path{fill:none;stroke:var(--luz);stroke-width:1}#fios circle{fill:var(--luz)}
