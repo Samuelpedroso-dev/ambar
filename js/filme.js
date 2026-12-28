@@ -45,7 +45,7 @@ const emT=y=>{let i=0;while(i<6&&y>=tops[i+1])i++;return i+cl((y-tops[i])/(tops[
 const PARADA=[0,1.12,2.09,3.1,4.2,5.12,6.62];
 $$('a[href^="#"]').forEach(a=>a.addEventListener('click',x=>{x.preventDefault();passar(false);const i=secs.indexOf($(a.getAttribute('href'))),y=emY(PARADA[i]);
   if(calmo||Math.abs(y-scrollY)<innerHeight)return lenis.scrollTo(y,{immediate:calmo});
-  S.toca('corte',.6);gsap.timeline().to(veu,{v:0,duration:.45,ease:'power2.in'}).add(()=>{lenis.scrollTo(y,{immediate:true,force:true});cenaAnt=i;tAnt=PARADA[i]}).to(veu,{v:1,duration:1.1,ease:'power2.out'},'+=.12')}));
+  S.toca('corte',.6);gsap.timeline().to(veu,{v:0,duration:.45,ease:'power2.in'}).add(()=>{lenis.scrollTo(y,{immediate:true,force:true});cenaAnt=-1;tAnt=PARADA[i]}).to(veu,{v:1,duration:1.1,ease:'power2.out'},'+=.12')}));
 const veu={v:1};
 
 /* Deixar o filme passar */
