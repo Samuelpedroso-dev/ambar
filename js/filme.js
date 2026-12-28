@@ -5,7 +5,7 @@ const calmo=matchMedia('(prefers-reduced-motion:reduce)').matches,{gsap,SplitTex
 const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
 
 /* Sem placa de vídeo: o filme segue com quadros fixos, em fusão e movimento lento */
-const QT=[0,.62,1.14,1.46,1.8,2.15,2.5,2.62,2.84,3.18,3.5,3.8,4.06,4.26,4.52,4.76,4.96,5.18,5.62,5.86,6.3];let quadros=null;
+const QT=[0,.62,1,1.46,1.8,2,2.5,2.62,2.84,3,3.5,3.8,4,4.26,4.52,4.76,4.96,5,5.62,5.86,6];let quadros=null;
 function semPlaca(){mundo=null;$('#palco')?.remove();const d=document.createElement('div');d.id='quadros';d.setAttribute('aria-hidden','true');quadros=QT.map((t,i)=>{const m=new Image();m.src=`quadros/${String(i).padStart(2,'0')}.jpg`;m.alt='';d.append(m);return m});document.body.prepend(d);
   const a=document.createElement('p');a.className='semplaca';a.textContent='Seu navegador está sem aceleração gráfica, então o filme aparece em quadros. Ligue a aceleração nas configurações para ver em 3D.';$('#porta .acoes').after(a)}
 function projeta(t){let i=0;while(i<QT.length-1&&t>=QT[i+1])i++;const a=QT[i],b=QT[i+1]??7,q=cl((t-a)/(b-a)),corte=Math.floor(a)!==Math.floor(b),f=cl((q-(corte?.8:.55))/(corte?.2:.45));quadros.forEach((m,j)=>{const v=j===i?(corte?1-f:1):j===i+1?(corte?0:f):0;m.style.opacity=v*e.entrada;if(v>0)m.style.transform=`scale(${1.03+.05*(j===i?.35+q*.65:q*.35)})`})}
