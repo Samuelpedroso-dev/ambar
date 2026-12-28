@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Âmbar, um filme para rolar</title>
+<meta name="description" content="Um inseto, uma gota de resina e quarenta milhões de anos. Filme interativo em 3D, guiado pela rolagem, com trilha original.">
+<meta name="theme-color" content="#050302">
+<meta property="og:title" content="Âmbar, um filme para rolar">
+<meta property="og:description" content="Um inseto, uma gota de resina e quarenta milhões de anos.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://samuelpedroso-dev.github.io/ambar/">
+<meta property="og:image" content="https://samuelpedroso-dev.github.io/ambar/docs/capa.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23050302'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23ff9a2e'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/filme.css">
+<script>document.documentElement.classList.add('js')</script>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/addons/"}}</script>
+</head>
+<body>
+<div id="porta" role="dialog" aria-label="Entrada do filme">
+  <div class="horizonte" aria-hidden="true"><i></i></div>
+  <p class="abre">Um inseto, uma gota de resina<br>e quarenta milhões de anos.</p>
+  <div class="acoes"><button id="comSom" disabled>Assistir com som</button><button id="semSom" class="leve" disabled>Assistir em silêncio</button></div>
+</div>
+<canvas id="palco" aria-hidden="true"></canvas>
+<div class="tarja cima" aria-hidden="true"></div><div class="tarja baixo" aria-hidden="true"></div>
+<svg id="fios" aria-hidden="true"><path/><circle r="3.5"/></svg>
+
+<header>
+  <a class="marca" href="#eclipse">Âmbar</a>
+  <button id="passa" aria-pressed="false">Deixar o filme passar</button>
+  <button id="som" aria-pressed="false">Ligar o som</button>
+</header>
+<nav id="capitulos" aria-label="Capítulos">
+  <div class="linha" aria-hidden="true"><i></i></div>
+  <a href="#eclipse">Eclipse</a><a href="#floresta">Floresta</a><a href="#queda">Queda</a><a href="#tempo">Tempo</a><a href="#dentro">Dentro</a><a href="#poeira">Poeira</a><a href="#visita">Visita</a>
+</nav>
+
+<main>
+<section id="eclipse"><div class="q"><div class="abertura"><h1>Um inseto pousou na árvore errada.</h1><p>Filme interativo de uma exposição fictícia. Role para começar.</p></div></div></section>
+<section id="floresta"><div class="q">
+  <p class="fala" data-t="1.10,1.36">Quarenta milhões de anos antes.</p>
+  <p class="fala" data-t="1.44,1.66">Era só mais uma manhã.</p>
+  <p class="fala" data-t="1.73,1.94">Ele procurava um lugar para pousar.</p>
+</div></section>
+<section id="queda"><div class="q">
+  <p class="fala" data-t="2.08,2.27">A árvore estava ferida.</p>
+  <p class="fala" data-t="2.33,2.52">E a resina não espera.</p>
+  <p class="fala" data-t="2.70,2.90">Depois, silêncio.</p>
+</div></section>
+<section id="tempo"><div class="q"><div class="relogio">
+  <p id="conta" aria-hidden="true">40.000.000</p>
+  <div class="marcos"><p data-m="3.08,3.22">anos atrás, a floresta desaparece</p><p data-m="3.40,3.53">anos atrás, começam as grandes eras do gelo</p><p data-m="3.63,3.755">anos atrás, surge o Homo sapiens</p><p data-m="3.87,3.955">você está aqui</p></div>
+</div></div></section>
+<section id="dentro"><div class="q">
+  <article class="nota" data-t="4.17,4.345"><h2>Olhos</h2><p>Compostos. Cada um é um mosaico de lentes minúsculas.</p></article>
+  <article class="nota esq" data-t="4.445,4.605"><h2>Asas</h2><p>Um só par. É a marca do grupo das moscas e dos mosquitos.</p></article>
+  <article class="nota" data-t="4.70,4.855"><h2>Pernas</h2><p>Seis, todas presas ao tórax, como em qualquer inseto.</p></article>
+</div></section>
+<section id="poeira"><div class="q">
+  <div class="lado" data-t="5.07,5.33"><h2>Trinta mil pontos de luz.</h2><p>O corpo é um escaneamento 3D real. <span class="so-mouse">Passe o cursor por ele.</span></p></div>
+  <p class="fala" data-t="5.44,5.76">O que o tempo não apagou, guardou.</p>
+</div></section>
+<section id="visita"><div class="q"><div class="convite">
+  <h2>Venha ver de perto.</h2>
+  <form id="f">
+    <label for="dia">Dia<select id="dia"><option>Sexta</option><option>Sábado</option><option>Domingo</option></select></label>
+    <label for="hora">Horário<select id="hora"><option>10h</option><option>14h</option><option>18h</option></select></label>
+    <button>Reservar visita</button>
+    <p id="aviso" role="status">Exposição fictícia. Nada é enviado nem cobrado.</p>
+  </form>
+</div></div></section>
+</main>
+<footer id="creditos">
+  <p class="fim">Âmbar</p>
+  <dl>
+    <div><dt>Direção e código</dt><dd><a href="https://github.com/Samuelpedroso-dev">Samuel Pedroso</a></dd></div>
+    <div><dt>Modelo 3D</dt><dd><a href="https://sketchfab.com/3d-models/real-time-refraction-demo-mosquito-in-amber-37233d6ed84844fea1ebe88069ea58d1">Mosquito in Amber</a><br>Loïc Norgeot, para o Sketchfab<br>Escaneamento de Geoffrey Marchal<br><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, com pedra, materiais e texturas alterados</dd></div>
+    <div><dt>Floresta, resina e estrelas</dt><dd>Desenhadas por código</dd></div>
+    <div><dt>Trilha e efeitos</dt><dd>Composição original, sintetizada por código</dd></div>
+    <div><dt>Ferramentas</dt><dd>three.js, GSAP e Lenis</dd></div>
+    <div><dt>Letras</dt><dd>Newsreader e Hanken Grotesk</dd></div>
+  </dl>
+  <a class="volta" href="#eclipse">Rever o filme</a>
+</footer>
+<script src="vendor/gsap.min.js"></script><script src="vendor/SplitText.min.js"></script><script src="vendor/lenis.min.js"></script>
+<script type="module" src="js/filme.js"></script>
+</body>
+</html>
